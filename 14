@@ -1,0 +1,156 @@
+
+//Задание 1
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Security.Cryptography.X509Certificates;
+using System.Text;
+using System.Threading.Tasks;
+namespace Word14
+{
+    class Instrument
+    {
+        public virtual void Play() => Console.WriteLine("Играет музыка...");
+    }
+    internal class Guitar : Instrument 
+    {
+        public override void Play() => Console.WriteLine("Брынь-Брень!");
+    }
+    internal class Drum : Instrument
+    {
+        public override void Play() => Console.WriteLine("Бум-Бам");
+    }
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            Instrument[] band = { new Guitar(), new Drum(), new Instrument() };
+            foreach (var i in band) i.Play();
+            Console.ReadLine();
+        }
+    }
+}
+//Задание 2
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Runtime.Remoting.Messaging;
+using System.Security.Cryptography.X509Certificates;
+using System.Text;
+using System.Threading.Tasks;
+namespace Word14
+{
+    class Message
+    {
+        public virtual void Send() => Console.WriteLine("Сообщение отправлено.");
+    }
+    internal class Email : Message
+    {
+        public override void Send() => Console.WriteLine("Email отправлен!");
+    }
+    internal class SMS : Message
+    {
+        public override void Send() => Console.WriteLine("SMS отправлено!");
+    }
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            Message[] messages = { new Email(), new SMS(), new Message() };
+            foreach (var m in messages) m.Send();
+            Console.ReadLine();
+        }
+    }
+}
+//Задание 3
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Runtime.Remoting.Messaging;
+using System.Security.Cryptography.X509Certificates;
+using System.Text;
+using System.Threading.Tasks;
+namespace Word14
+{
+    class Food
+    {
+        public virtual void Eat() => Console.WriteLine("Едим...");
+    }
+    internal class Pizza : Food
+    {
+        public override void Eat() => Console.WriteLine("Едим пиццу!");
+    }
+    internal class Burger : Food
+    {
+        public override void Eat() => Console.WriteLine("Едим бургер!");
+    }
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            Food[] lunch = { new Pizza(), new Burger(), new Food() };
+            foreach (var f in lunch) f.Eat();
+            Console.ReadLine();
+        }
+    }
+}
+//Задание 4
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+namespace Word14
+{
+    abstract class Shape
+    {
+        public abstract string Draw();
+    }
+    internal class Circle : Shape
+    {
+        public override string Draw() {  return "Рисую круг"; }
+    }
+    internal class Triangle : Shape
+    {
+        public override string Draw() { return "Рисую треугольник"; }  
+    }
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            Shape[] shapes = { new Circle(), new Triangle() };
+            foreach (var s in shapes) Console.WriteLine(s.Draw());
+            Console.ReadLine();
+        }
+    }
+}
+//Задание 5
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+namespace Word14
+{
+    class Player
+    {
+      public virtual void Attack () => Console.WriteLine("Атакую!");
+    }
+    internal class Warrior : Player
+    {
+        public override void Attack () => Console.WriteLine("Рублю мечом!");
+    }
+    internal class Archer : Player
+    {
+        public override void Attack () => Console.WriteLine("Стреляю из лука!");
+    }
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            Player[] team = { new Warrior(), new Archer(), new Player() };
+            foreach (var p in team) p.Attack();
+            Console.ReadLine();
+        }
+    }
+}
